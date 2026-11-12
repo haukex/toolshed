@@ -17,6 +17,7 @@
     "editor.minimap.showSlider": "always",
     "editor.inlayHints.enabled": "offUnlessPressed",
     "terminal.integrated.defaultProfile.windows": "Git Bash (User)",
+    "terminal.integrated.defaultProfile.osx": "bash",
     "terminal.integrated.initialHint": false,
     "terminal.integrated.profiles.windows": {
         /* In case there are multiple Git installations, use the one we have control over */
