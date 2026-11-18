@@ -35,6 +35,11 @@ else
     echo "You said no."
 fi
 
+echo -e "Something\nthat\noutputs\nlines" |
+	while IFS= read -r var_name; do
+		echo "<$var_name>"
+	done
+
 # Sources:
 # https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
 # https://stackoverflow.com/a/246128
