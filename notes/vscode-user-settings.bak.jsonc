@@ -121,5 +121,6 @@
     "chatgpt.localeOverride": "en-US",
     "chat.tips.enabled": false,
     "chat.titleBar.openInAgentsWindow.enabled": false,
+    "chat.viewSessions.orientation": "stacked",
 }
 /* vim: set filetype=javascript ts=4 sw=4 expandtab : */
