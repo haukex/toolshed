@@ -39,6 +39,7 @@ echo -e "Something\nthat\noutputs\nlines" |
 	while IFS= read -r var_name; do
 		echo "<$var_name>"
 	done
+# for NULs (like find -print0): while IFS= read -r -d '' var_name
 
 # Sources:
 # https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
