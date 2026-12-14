@@ -41,6 +41,9 @@ echo -e "Something\nthat\noutputs\nlines" |
 	done
 # for NULs (like find -print0): while IFS= read -r -d '' var_name
 
+# Note: parallelizing with xargs:
+# echo -ne "something\0nul\0separated" | xargs -0 -r -n 1 -P 4 echo
+
 # Sources:
 # https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
 # https://stackoverflow.com/a/246128
