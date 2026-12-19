@@ -3,6 +3,7 @@
     "telemetry.telemetryLevel": "off",
     "window.titleBarStyle": "custom",
     "window.menuBarVisibility": "visible",
+    "window.density.layout": "compact",
     "window.autoDetectColorScheme": true,
     "update.showReleaseNotes": false,
     "workbench.preferredDarkColorTheme": "Dark Modern",
