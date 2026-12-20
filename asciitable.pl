@@ -9,14 +9,15 @@ for my $y (0..0x1F) {
     print ' ';
     for my $x (0..3) {
         my $v = $y + $x*0x20;
-        printf '%3d %1$02X %1$03o  %s ', $v, chr( $v<33 ? 0x2400+$v : $v==127 ? 0x2421 : $v );
-        printf '%-21s', lc(charnames::viacode(0x2400+$v) =~ s/symbol for//ir
+        printf '%3d %1$02X %1$03o  %s', $v, chr( $v<33 ? 0x2400+$v : $v==127 ? 0x2421 : $v );
+        printf ' %-21s', lc(charnames::viacode(0x2400+$v) =~ s/symbol for//ir
             =~ s/transmission block/trans. block/ir =~ s/tab\Kulation//ir) unless $x;
-        print '  ', $x<3?'| ':'';
+        print $x?' ':'', '  | ' if $x<3;
     }
     print "\n";
 }
 
+# ( perl -wM5.014 -nle 'print if 1../^__END__$/}{print""' asciitable.pl && perl asciitable.pl ) | sponge asciitable.pl
 __END__
 
 _Dec_Hx_Oct_Character_________________+_Dec_Hx_Oct_Chr__+_Dec_Hx_Oct_Chr__+_Dec_Hx_Oct_Chr_
