@@ -13,6 +13,9 @@
     "workbench.externalBrowser": "firefox",
     // TODO Later: currently no setting to open *all* links in integrated browser
     "workbench.browser.openLocalhostLinks": true,
+    "workbench.editorAssociations": {
+        "*.pdf": "pdf.preview"
+    },
     "livePreview.useIntegratedBrowser": true,
     "simpleBrowser.useIntegratedBrowser": true,
     "editor.minimap.showSlider": "always",
@@ -93,6 +96,7 @@
     "python.analysis.autoImportCompletions": false,
     "python.analysis.aiHoverSummaries": false,
     "python.terminal.activateEnvInCurrentTerminal": true,
+    "python.analysis.typeCheckingMode": "standard",
     "python.REPL.enableREPLSmartSend": false,
     "makefile.configureOnOpen": false,
     "arduino.useArduinoCli": true,
