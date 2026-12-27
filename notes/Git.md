@@ -52,11 +52,8 @@ Browsing
   `git hash-object --stdin` to hash a file as a `blob`, then `git log --find-object=<hash>`
   to find commits where occurrences of that file change.
 
-Credentials
------------
-
-- [Git-Credentials.md in my dotfiles repo](https://github.com/haukex/dotfiles/blob/main/Git-Credentials.md)
-  (is in that repo for historical reasons, I could probably merge it into this one someday)
+[Credentials](./Git-Credentials.md)
+-----------------------------------
 
 Misc
 ----
