@@ -35,8 +35,10 @@ else
     echo "You said no."
 fi
 
-echo -e "Something\nthat\noutputs\nlines" |
+echo -e "Something\n\nthat\n  # comment\noutputs\n  \nlines" |
 	while IFS= read -r var_name; do
+        # skip whitespace-only and comment lines:
+		[[ $var_name =~ ^[[:space:]]*($|#) ]] && continue
 		echo "<$var_name>"
 	done
 # for NULs (like find -print0): while IFS= read -r -d '' var_name
