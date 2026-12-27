@@ -29,22 +29,21 @@ echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
     echo "You said yes."
-    set -x
     # ...
 else
     echo "You said no."
 fi
 
-echo -e "Something\n\nthat\n  # comment\noutputs\n  \nlines" |
-	while IFS= read -r var_name; do
+printf 'Something\n\nthat\n  # comment\noutputs\n  \nlines' |
+    # for NULs (like find -print0): `while IFS= read -r -d '' var_name; do`
+    while IFS= read -r var_name || [[ -n $var_name ]]; do
         # skip whitespace-only and comment lines:
-		[[ $var_name =~ ^[[:space:]]*($|#) ]] && continue
-		echo "<$var_name>"
-	done
-# for NULs (like find -print0): while IFS= read -r -d '' var_name
+        [[ $var_name =~ ^[[:space:]]*($|#) ]] && continue
+        printf '<%s>\n' "$var_name"
+    done
 
 # Note: parallelizing with xargs:
-# echo -ne "something\0nul\0separated" | xargs -0 -r -n 1 -P 4 echo
+# printf 'something\0nul\0separated' | xargs -0 -r -n 1 -P 4 echo
 
 # Sources:
 # https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
