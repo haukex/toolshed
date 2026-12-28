@@ -1,4 +1,8 @@
 # python -m pip install --upgrade --upgrade-strategy=eager pip -r requirements.txt
+
+#TODO Later: Now that some tools have moved out of this repo, I should
+# check which of these dependencies might not be needed anymore.
+
 igbpyutils >= 0.4.1
 colorama >= 0.4.6
 keyring >= 24.3.0

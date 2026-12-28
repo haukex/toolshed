@@ -22,12 +22,13 @@ Hint: Look at the output of `make` to see if modules aren't getting built.
 ### Download & Install
 
 Download the XZ tarball from <https://www.python.org/downloads/source/>
+(you can use the `py-source-urls` helper from [haukex-tools](https://github.com/haukex/tools) to get the URLs)
 
-Now **either** use the `linux-py-install.sh` script from this repository, **or** use the following:
+Now **either** use the `linux-py-install` script from [haukex-tools](https://github.com/haukex/tools), **or** use the following:
 
 #### Manual Install
 
-*Note* I haven't tested this in a while since I mostly use my `linux-py-install.sh` now.
+*Note* I haven't tested this in a while since I mostly use my `linux-py-install` now.
 
 Needed in some cases, such as if individual steps fail, you need to specify additional options,
 or you want the installation to be owned by your user instead of `root`.
