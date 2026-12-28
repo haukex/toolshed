@@ -1,26 +1,28 @@
 from typing import NamedTuple
 
+# spell: ignore seealso
+
 #: This is just an example constant.
 CONSTANT = True
 
 class Bar:
     """This is an example class.
 
-    It has an attribute :attr:`foo`.
+    It has an attribute :attr:`something`.
 
     .. note:: This is how to make a note
 
-    .. py:attribute:: foo
+    .. py:attribute:: something
         :type: str
 
         I'm not sure why Sphinx isn't autodetecting the type of the attribute.
     """
-    def __init__(self, foo :str):
-        self.foo :str = foo
+    def __init__(self, something :str):
+        self.something :str = something
 
 class Foo(NamedTuple):
     #: This will document the following element
-    bar :str
+    other :str
     def hello(self, blah :int) -> int:
         """Just a test.
 

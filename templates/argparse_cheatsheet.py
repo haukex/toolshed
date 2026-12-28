@@ -3,6 +3,8 @@ import argparse
 from igbpyutils.file import autoglob, cmdline_rglob
 # see also: https://igbpyutils.readthedocs.io/en/stable/file.html#igbpyutils.file.open_out
 
+# spell: ignore autoglob
+
 def _arg_parser():
     # NOTE the first 'prog' argument here vvvvv is optional and defaults to sys.argv[0]
     parser = argparse.ArgumentParser('argparse-cheatsheet', description='Template')

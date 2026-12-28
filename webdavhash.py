@@ -28,17 +28,19 @@ from collections.abc import Generator
 from webdav4.client import Client, DEFAULT_CHUNK_SIZE  # https://skshetry.github.io/webdav4/reference/client.html
 import keyring
 
+# spell: ignore webdav Nextcloud
+
 def get_pw(service :str, username :str):
     password = keyring.get_password(service, username)
     if not password:
         raise KeyError(f"please first store the password with the command: python -m keyring set \"{service}\" \"{username}\"")
     return password
 
-def hash_webdav(davurl :str, username :str, remoteroot :str) -> Generator[tuple[PurePosixPath, int, bytes], None, None]:
-    client = Client(davurl, auth=(username, get_pw(davurl, username)), timeout=10)
-    listq = [remoteroot]
-    while listq:
-        curdir = listq.pop()
+def hash_webdav(dav_url :str, username :str, remote_root :str) -> Generator[tuple[PurePosixPath, int, bytes], None, None]:
+    client = Client(dav_url, auth=(username, get_pw(dav_url, username)), timeout=10)
+    list_q = [remote_root]
+    while list_q:
+        curdir = list_q.pop()
         for ent in client.ls(str(curdir)):
             assert isinstance(ent, dict)
             if ent["type"] == "file":
@@ -49,9 +51,9 @@ def hash_webdav(davurl :str, username :str, remoteroot :str) -> Generator[tuple[
                     while buf := fh.read(DEFAULT_CHUNK_SIZE):
                         assert isinstance(buf, bytes)
                         h.update(buf)
-                yield PurePosixPath(ent['name']).relative_to(remoteroot), ent['content_length'], h.digest()
+                yield PurePosixPath(ent['name']).relative_to(remote_root), ent['content_length'], h.digest()
             elif ent["type"] == "directory":
-                listq.append(ent["name"])
+                list_q.append(ent["name"])
             else:
                 raise TypeError(f"unhandled remote filetype: {ent!r}")
 
@@ -64,10 +66,10 @@ def main():
     args = parser.parse_args()
 
     with open(args.outfile, 'x', encoding='UTF-8', newline='') as fh:
-        csvwr = csv.writer(fh, strict=True)
-        csvwr.writerow(["name","size","checksum"])
+        csv_wr = csv.writer(fh, strict=True)
+        csv_wr.writerow(["name","size","checksum"])
         for name, size, hsh in hash_webdav(args.url, args.username, args.root):
-            csvwr.writerow((name,size,hsh.hex()))
+            csv_wr.writerow((name,size,hsh.hex()))
 
     parser.exit(0)
 
