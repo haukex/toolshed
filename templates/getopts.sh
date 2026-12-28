@@ -1,28 +1,32 @@
 #!/bin/bash
 set -euo pipefail
 
-usage() { echo "Usage: $0 [-b] [-p OTHER_PATH] SOME_PATH" 1>&2; exit 1; }
+usage() { printf 'Usage: %s [-h] [-b] [-p OTHER_PATH] [--] SOME_PATH\n' "${0##*/}"; }
+usage_err() { usage >&2; exit 2; }
 
 other_path=..
 bool_opt=
-while getopts "p:b" opt; do
-    case "${opt}" in
-        p)
-            other_path="${OPTARG}"
-            test -d "$other_path" || usage
-            ;;
+while getopts 'hbp:' opt; do
+    case "$opt" in
+        h) usage; exit 0 ;;
         b) bool_opt=1 ;;
-        *) usage ;;
+        p)
+            other_path="$OPTARG"
+            test -d "$other_path" || usage_err
+            ;;
+        *) usage_err ;;
     esac
 done
 shift $((OPTIND-1))
 
-[[ $# -eq 1 ]] || usage
+[[ $# -eq 1 ]] || usage_err
 some_path="$1"
-test -d "$some_path" || usage
+# or for example: some_path=${1-.}  # $1 or default `.`
+test -d "$some_path" || usage_err
 
 echo "some_path=$some_path"
 echo "other_path=$other_path"
 echo "bool_opt=$bool_opt"
 
 set -x
+# ...
