@@ -120,7 +120,7 @@ but otherwise, everything should work without them.
 
 - The new Microsoft Terminal can be installed from the Windows Store.
   - In case the Git Bash profile doesn't get set up or gets deleted accidentally:
-    - Command Line: `%USERPROFILE%\AppData\Local\Programs\Git\bin\bash.exe`
+    - Command Line: `%USERPROFILE%\AppData\Local\Programs\Git\bin\bash.exe --login -i`
     - Starting Directory: `%USERPROFILE%`
     - Icon: `%USERPROFILE%\AppData\Local\Programs\Git\mingw64\share\git\git-for-windows.ico`
 - For Gnome and Windows Terminal color profile switching, see `gnome-terminal-theme-switch`
