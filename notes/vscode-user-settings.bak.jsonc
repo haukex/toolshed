@@ -20,6 +20,9 @@
     "simpleBrowser.useIntegratedBrowser": true,
     "editor.minimap.showSlider": "always",
     "editor.inlayHints.enabled": "offUnlessPressed",
+    "files.associations": {
+        "cpanfile": "perl",
+    },
     "terminal.integrated.defaultProfile.windows": "Git Bash (User)",
     "terminal.integrated.defaultProfile.osx": "bash",
     "terminal.integrated.initialHint": false,
